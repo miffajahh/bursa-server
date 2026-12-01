@@ -182,6 +182,10 @@ function serveStatic(req, res, url) {
 }
 
 http.createServer(async (req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', process.env.ALLOW_ORIGIN || '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Content-Encoding');
+  if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
   try {
     const url = new URL(req.url, 'http://x');
     if (url.pathname.startsWith('/api/')) return await handleApi(req, res, url);
